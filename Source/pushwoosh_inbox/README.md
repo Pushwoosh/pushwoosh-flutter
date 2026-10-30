@@ -4,7 +4,7 @@ Install the library from pub:
 
 ```yaml
 dependencies:
-pushwoosh_inbox: '^2.3.25'
+pushwoosh_inbox: '^2.3.26'
 ```
 
 Use the same version as `pushwoosh_flutter` and upgrade the two together. On Flutter 3.44+ the iOS part of

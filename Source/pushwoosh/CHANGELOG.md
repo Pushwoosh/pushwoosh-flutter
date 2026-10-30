@@ -1,3 +1,13 @@
+## 2.3.26
+
+### Native SDKs
+- Android SDK: 6.17.1 (was 6.15.1)
+- iOS SDK: 7.3.0 (was 7.2.8)
+- https://github.com/Pushwoosh/pushwoosh-android-sdk/releases
+- https://github.com/Pushwoosh/pushwoosh-ios-sdk/releases
+
+---
+
 ## 2.3.25
 
 ### Breaking Changes

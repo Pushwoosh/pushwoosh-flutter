@@ -14,7 +14,7 @@ let package = Package(
     dependencies: [
         // exact: mirrors the hard pin in pushwoosh_flutter.podspec, so CocoaPods and SPM apps get the same native SDK.
         // pushwoosh_inbox and pushwoosh_geozones only ask for a range and follow this pin.
-        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", exact: "7.2.8")
+        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", exact: "7.3.0")
     ],
     targets: [
         .target(
