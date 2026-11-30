@@ -32,11 +32,11 @@ String androidMessageJson(String rawU) {
   });
 }
 
-/// Mirrors ios PushwooshInboxPlugin.toJson(): `u` is taken from actionParams with
-/// valueForKey: and set into the dictionary AS THE OBJECT IT IS — NSString or NSDictionary.
+/// Mirrors ios PushwooshInboxPlugin.jsonString(): `u` is taken from actionParams and
+/// set into the dictionary AS THE OBJECT IT IS — String or Dictionary.
 String iosMessageJson(Object u) {
   return jsonEncode({
-    'type': 1,
+    'messageType': 1,
     'imageUrl': '',
     'code': 'CODE-1',
     'title': 'title',

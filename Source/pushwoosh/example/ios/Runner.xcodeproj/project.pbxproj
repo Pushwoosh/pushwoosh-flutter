@@ -17,6 +17,8 @@
 		331C8090294A63AB00263BE5 /* PushwooshSwizzleGuardTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 331C8079294A618700263BE5 /* PushwooshSwizzleGuardTests.m */; };
 		331C8091294A63AB00263BE5 /* PushwooshApsPayloadTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 331C807A294A618700263BE5 /* PushwooshApsPayloadTests.m */; };
 		331C8092294A63AB00263BE5 /* FlutterJavaScriptInterfacePoisoningTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 331C8078294A618700263BE5 /* FlutterJavaScriptInterfacePoisoningTests.m */; };
+		331C8093294A63AB00263BE5 /* PushwooshLiveActivityResultTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 331C8077294A618700263BE5 /* PushwooshLiveActivityResultTests.m */; };
+		331C8094294A63AB00263BE5 /* PushwooshInboxPluginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C8094294A618700263BE5 /* PushwooshInboxPluginTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		440E54B42CF484DA006555DD /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 440E54B32CF484DA006555DD /* WidgetKit.framework */; };
 		440E54B62CF484DA006555DD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 440E54B52CF484DA006555DD /* SwiftUI.framework */; };
@@ -109,6 +111,7 @@
 /* Begin PBXFileReference section */
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		331C8077294A618700263BE5 /* PushwooshLiveActivityResultTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PushwooshLiveActivityResultTests.m; sourceTree = "<group>"; };
 		331C8078294A618700263BE5 /* FlutterJavaScriptInterfacePoisoningTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FlutterJavaScriptInterfacePoisoningTests.m; sourceTree = "<group>"; };
 		331C8079294A618700263BE5 /* PushwooshSwizzleGuardTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PushwooshSwizzleGuardTests.m; sourceTree = "<group>"; };
 		331C807A294A618700263BE5 /* PushwooshApsPayloadTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PushwooshApsPayloadTests.m; sourceTree = "<group>"; };
@@ -118,6 +121,7 @@
 		331C807E294A618700263BE5 /* PushwooshNotificationHashTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PushwooshNotificationHashTests.m; sourceTree = "<group>"; };
 		331C807F294A618700263BE5 /* PushwooshRemoteNotificationDataTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PushwooshRemoteNotificationDataTests.m; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		331C8094294A618700263BE5 /* PushwooshInboxPluginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushwooshInboxPluginTests.swift; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		403E2C9CA908BA7FEC5183AD /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		440E54AA2CF4847B006555DD /* PushwooshFramework.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = PushwooshFramework.xcframework; path = Pods/PushwooshXCFramework/XCFramework/PushwooshFramework.xcframework; sourceTree = "<group>"; };
@@ -205,6 +209,8 @@
 				331C807E294A618700263BE5 /* PushwooshNotificationHashTests.m */,
 				331C807F294A618700263BE5 /* PushwooshRemoteNotificationDataTests.m */,
 				331C8079294A618700263BE5 /* PushwooshSwizzleGuardTests.m */,
+				331C8077294A618700263BE5 /* PushwooshLiveActivityResultTests.m */,
+				331C8094294A618700263BE5 /* PushwooshInboxPluginTests.swift */,
 				331C807A294A618700263BE5 /* PushwooshApsPayloadTests.m */,
 				331C8078294A618700263BE5 /* FlutterJavaScriptInterfacePoisoningTests.m */,
 			);
@@ -602,6 +608,8 @@
 				331C808E294A63AB00263BE5 /* PushwooshNotificationHashTests.m in Sources */,
 				331C808F294A63AB00263BE5 /* PushwooshRemoteNotificationDataTests.m in Sources */,
 				331C8090294A63AB00263BE5 /* PushwooshSwizzleGuardTests.m in Sources */,
+				331C8093294A63AB00263BE5 /* PushwooshLiveActivityResultTests.m in Sources */,
+				331C8094294A63AB00263BE5 /* PushwooshInboxPluginTests.swift in Sources */,
 				331C8091294A63AB00263BE5 /* PushwooshApsPayloadTests.m in Sources */,
 				331C8092294A63AB00263BE5 /* FlutterJavaScriptInterfacePoisoningTests.m in Sources */,
 			);

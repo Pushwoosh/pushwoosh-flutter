@@ -3,6 +3,9 @@
 Demo app for the `pushwoosh_flutter` plugin: push registration, tags, events, inbox, geozones,
 native in-app messages, Live Activities, runtime region switching and deep links.
 
+The demo depends on all four packages. `pushwoosh_inapp` changes nothing here on CocoaPods (`pushwoosh_flutter`
+brings the In-App module itself there); an app on Swift Package Manager needs it for native in-app messages.
+
 ## Run
 
 ```bash

@@ -49,7 +49,7 @@ Add the plugin to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  pushwoosh_flutter: '^2.3.26'
+  pushwoosh_flutter: '^2.3.27'
 ```
 
 ### Optional plugins
@@ -58,6 +58,7 @@ dependencies:
 dependencies:
   pushwoosh_geozones: '^2.3.16'   # Location-based push notifications
   pushwoosh_inbox: '^2.3.16'      # Message Inbox UI
+  pushwoosh_inapp: '^2.3.26'      # Native in-app messages on iOS with Swift Package Manager
 ```
 
 ### iOS Setup
@@ -70,13 +71,17 @@ The iOS part of the plugins ships both as a Swift package and as a CocoaPods pod
 | 3.27 - 3.43 | CocoaPods by default (`cd ios && pod install`). Run `flutter config --enable-swift-package-manager` once to switch to Swift Package Manager. |
 | older than 3.27 | CocoaPods only: `cd ios && pod install`. |
 
-Keep `pushwoosh_flutter`, `pushwoosh_inbox` and `pushwoosh_geozones` on the same version and upgrade them together:
+Keep `pushwoosh_flutter`, `pushwoosh_inbox`, `pushwoosh_geozones` and `pushwoosh_inapp` on the same version and upgrade them together:
 
 ```bash
-flutter pub upgrade pushwoosh_flutter pushwoosh_inbox pushwoosh_geozones
+flutter pub upgrade pushwoosh_flutter pushwoosh_inbox pushwoosh_geozones pushwoosh_inapp
 ```
 
-Swift Package Manager downloads the SDK from GitHub: the package repositories `github.com/Pushwoosh/Pushwoosh-XCFramework`, `github.com/Pushwoosh/PushwooshInboxUI-XCFramework` (with `pushwoosh_inbox`) and `github.com/Pushwoosh/PushwooshGeozones-XCFramework` (with `pushwoosh_geozones`), and the frameworks from the release assets of `github.com/Pushwoosh/pushwoosh-ios-sdk`. So the build machine and CI need access to github.com. Without it the build stops at package resolution; stay on CocoaPods in that case.
+Swift Package Manager downloads the SDK from GitHub: the package repositories `github.com/Pushwoosh/Pushwoosh-XCFramework` and `github.com/Pushwoosh/PushwooshGeozones-XCFramework` (with `pushwoosh_geozones`), and the frameworks from the release assets of `github.com/Pushwoosh/pushwoosh-ios-sdk`. So the build machine and CI need access to github.com. Without it the build stops at package resolution; stay on CocoaPods in that case.
+
+#### Native in-app messages
+
+Native in-app messages need the `PushwooshInApp` module of the native SDK. On Swift Package Manager `pushwoosh_flutter` does not bring it: add the `pushwoosh_inapp` package to `pubspec.yaml`. Without it the app shows no native in-app messages and `presentInApp` does nothing; the log shows the warning `native in-app detected but PushwooshInApp module is not linked, skipping` for an in-app from the server and `presentInApp skipped: the native In-App module is not linked` for a `presentInApp` call. HTML in-app messages (Rich Media) work without it. On CocoaPods `pushwoosh_flutter` still brings the module, and `pushwoosh_inapp` adds nothing but is safe to keep.
 
 #### Staying on CocoaPods
 
@@ -429,6 +434,7 @@ await Pushwoosh.getInstance.removeJavascriptInterface('flutter');
 | Method | Description |
 |--------|-------------|
 | `postEvent(event, attributes)` | Post event to trigger In-App Messages |
+| `presentInApp(config)` | Show a native in-app message from a config map; on iOS with Swift Package Manager needs `pushwoosh_inapp` |
 | `addJavascriptInterface(name, methods)` | Register JS interface for Rich Media communication |
 | `removeJavascriptInterface(name)` | Remove a JavaScript interface |
 
@@ -468,7 +474,7 @@ await Pushwoosh.getInstance.removeJavascriptInterface('flutter');
 
 | Method | Description |
 |--------|-------------|
-| `PushwooshInbox.presentInboxUI(style?)` | Open inbox UI with optional style customization |
+| `PushwooshInbox.presentInboxUI(style?)` | Open inbox UI with optional style customization; on iOS the native InboxKit screen, with iOS-only settings in `PWInboxStyle` (see the pushwoosh_inbox README) |
 | `PushwooshInbox.loadMessages()` | Load inbox messages from server |
 | `PushwooshInbox.loadCachedMessages()` | Load cached inbox messages |
 | `PushwooshInbox.unreadMessagesCount()` | Get unread message count |
@@ -479,6 +485,8 @@ await Pushwoosh.getInstance.removeJavascriptInterface('flutter');
 | `PushwooshInbox.deleteMessage(code)` | Delete a message |
 | `PushwooshInbox.deleteMessages(codes)` | Delete multiple messages |
 | `PushwooshInbox.performAction(code)` | Perform the action associated with a message |
+| `PushwooshInbox.getTabs()` | Inbox tabs configured in the Control Panel (iOS only, empty on Android) |
+| `PushwooshInbox.onMessageTap` | Stream of messages and message buttons tapped in the inbox screen (iOS only) |
 
 ### Geozones (pushwoosh_geozones)
 

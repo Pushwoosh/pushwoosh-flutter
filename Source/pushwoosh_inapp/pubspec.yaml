@@ -1,0 +1,20 @@
+name: pushwoosh_inapp
+description: This plugin adds the Pushwoosh In-App module to the iOS app, so native in-app messages are shown.
+version: 2.3.27
+homepage: https://www.pushwoosh.com/
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pushwoosh_flutter: ^2.3.27
+
+environment:
+  sdk: '>=2.12.0 <4.0.0'
+  flutter: '>=1.10.0'
+
+# The following section is specific to Flutter.
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: PushwooshInAppPlugin

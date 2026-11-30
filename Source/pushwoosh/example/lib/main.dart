@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'deep_link_screen.dart';
 import 'live_activities.dart';
 import 'in_app_presets.dart' as in_app_presets;
+import 'inbox_demo.dart';
 import 'dart:async';
 
 /**
@@ -114,6 +115,7 @@ class _MyHomePageState extends State<MyHomePage>
   bool isRunning = false;
   Timer? timer;
   StreamSubscription<String>? _deepLinkSubscription;
+  StreamSubscription<InboxMessage>? _inboxTapSubscription;
 
   @override
   void initState() {
@@ -121,6 +123,7 @@ class _MyHomePageState extends State<MyHomePage>
     _tabController = TabController(length: 3, vsync: this);
     _setupJavaScriptInterface();
     _subscribeToDeepLinks();
+    _subscribeToInboxTaps();
     _syncRegistrationState();
   }
 
@@ -129,7 +132,33 @@ class _MyHomePageState extends State<MyHomePage>
     // The subscription is tied to the life of this State, unlike the
     // onPushReceived/onPushAccepted listeners in main().
     _deepLinkSubscription?.cancel();
+    _inboxTapSubscription?.cancel();
     super.dispose();
+  }
+
+  void _subscribeToInboxTaps() {
+    /**
+    * A tap on a message or on a button inside it in the iOS inbox screen. With
+    * handleMessageTap on in PWInboxStyle the inbox leaves the action to the app.
+    *
+    * PUSHWOOSH CODE
+    *    |   |
+    *   _|   |_
+    *   \     /
+    *    \   /
+    *     \_/
+    */
+    _inboxTapSubscription = PushwooshInbox.onMessageTap.listen((message) {
+      final button = message.tappedButton;
+      debugPrint('PW_INBOX_TAP code=${message.code} title=${message.title} type=${message.messageType}'
+          '${button == null ? '' : ' button=${button.title} action=${button.action} url=${button.url} payload=${button.payload}'}');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(button == null
+            ? 'Inbox tap: ${message.title ?? message.code}'
+            : 'Inbox button: ${button.title} (${button.action})')),
+      );
+    });
   }
 
   void _setupJavaScriptInterface() async {
@@ -759,6 +788,10 @@ class _MyHomePageState extends State<MyHomePage>
                       *     \_/
                       */
                       _showInbox();
+                    }),
+                    buildButtonRow('INBOX SETTINGS (iOS)', () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => const InboxDemoScreen()));
                     }),
                   ],
                 ),

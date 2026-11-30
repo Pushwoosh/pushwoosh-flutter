@@ -291,7 +291,10 @@ public class PushwooshPlugin implements MethodCallHandler, PluginRegistry.NewInt
                 handleSendJavaScriptResponse(call, result);
                 break;
             case "defaultSetup":
-                // iOS-only method for Live Activities setup, stub for Android
+            case "defaultStart":
+            case "startLiveActivityWithToken":
+            case "stopLiveActivity":
+                // Live Activities are iOS-only; the shared Dart API must still complete on Android
                 result.success(null);
                 break;
             default:

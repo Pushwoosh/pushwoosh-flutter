@@ -1,3 +1,28 @@
+## 2.3.27
+
+### Breaking Changes
+- iOS, Swift Package Manager: `pushwoosh_flutter` no longer brings the native In-App module; add the new `pushwoosh_inapp` package to keep native in-app messages and `presentInApp`. CocoaPods apps are not affected
+- iOS: `PWInboxStyle` fields `unreadImage`, `listEmptyImage`, `listErrorImage`, `highlightColor` and `dividerColor` have no effect on the new inbox screen
+
+### New Features
+- New package `pushwoosh_inapp`: adds the native iOS In-App module to the app, no Dart API
+- iOS: `presentInboxUI` now shows InboxKit, the inbox screen of the native SDK, with message cards, Control Panel tabs, pinned messages and message buttons
+- iOS: new `PWInboxStyle` settings for InboxKit: swipe to delete, automatic read, dark theme, pinning, message buttons and `handleMessageTap`
+- iOS: `PushwooshInbox.onMessageTap` reports taps on a message and on its buttons
+- iOS: `PushwooshInbox.getTabs()` returns the inbox tabs configured in the Control Panel
+
+### Bug Fixes
+- Live Activities: every method now completes its Future on both platforms; `defaultStart` and `stopLiveActivity` report native errors, and Android no longer throws `MissingPluginException`
+- iOS: `InboxMessage.messageType` was always null; it now carries the message type
+
+### Native SDKs
+- Android SDK: 6.17.4 (was 6.17.1)
+- iOS SDK: 7.3.2 (was 7.3.0)
+- https://github.com/Pushwoosh/pushwoosh-android-sdk/releases
+- https://github.com/Pushwoosh/pushwoosh-ios-sdk/releases
+
+---
+
 ## 2.3.26
 
 ### Native SDKs

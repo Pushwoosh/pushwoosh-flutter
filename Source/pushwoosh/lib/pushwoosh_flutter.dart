@@ -283,6 +283,8 @@ class Pushwoosh {
   /// Presents a native in-app message from a raw [config] map, without a server round-trip.
   /// `displayType` picks the template and the block named after it carries the content.
   /// A config the native SDK cannot parse is a logged no-op — nothing comes back over the channel.
+  /// On iOS with Swift Package Manager it needs the `pushwoosh_inapp` package: without it the call
+  /// is a no-op that logs a warning.
   /// Throws [ArgumentError] on an empty [config] or a missing, non-String or blank `displayType`.
   Future<void> presentInApp(Map<String, dynamic> config) async {
     if (config.isEmpty) {
@@ -325,8 +327,9 @@ class Pushwoosh {
   }
 
   /// Stop Live Activity
+  /// Throws [PlatformException] when the native call fails (iOS network error or disabled server communication).
   Future<void> stopLiveActivity() async {
-    _channel.invokeMethod("stopLiveActivity");
+    await _channel.invokeMethod("stopLiveActivity");
   }
 
   /// Default setup Live Activity
@@ -338,6 +341,7 @@ class Pushwoosh {
   /// [activityId] activity ID
   /// [attributes] attributes 
   /// [content] content 
+  /// Throws [PlatformException] when the native call fails (iOS below 16.1, ActivityKit refusal).
   Future<void> defaultStart(String activityId, Map<String, dynamic> attributes, Map<String, dynamic> content) async {
     await _channel.invokeMethod("defaultStart", {"activityId": activityId, "attributes": attributes, "content": content});
   }

@@ -1,6 +1,7 @@
 #import "PushwooshPlugin.h"
 #import <PushwooshFramework/PushwooshFramework.h>
 #import <PushwooshCore/PWInAppManager.h>
+#import <PushwooshCore/PushwooshLog.h>
 #import <PushwooshFramework/PushNotificationManager.h>
 #import <PushwooshFramework/PushwooshFramework-Swift.h>
 #import <PushwooshLiveActivities/PushwooshLiveActivities.h>
@@ -348,6 +349,14 @@ void _replacement_didReceiveRemoteNotification(id self, SEL _cmd, UIApplication 
                                        details:nil]);
             return;
         }
+        // The SDK registry answers an unlinked module with PWMissingModule, which only logs at INFO.
+        if ([Pushwoosh inApp] == NSClassFromString(@"PWMissingModule")) {
+            [PushwooshLog pushwooshLog:PW_LL_WARN
+                             className:self
+                               message:@"presentInApp skipped: the native In-App module is not linked. With Swift Package Manager add the pushwoosh_inapp package to pubspec.yaml."];
+            result(nil);
+            return;
+        }
         [[Pushwoosh inApp] present:call.arguments];
         result(nil);
     } else if([@"setLanguage" isEqualToString:call.method]) {
@@ -425,14 +434,15 @@ void _replacement_didReceiveRemoteNotification(id self, SEL _cmd, UIApplication 
         if ([PushwooshPlugin isSystemVersionGreaterOrEqualTo:@"16.1"]) {
             [PushwooshLiveActivitiesImplementationSetup defaultSetup];
         }
+        result(nil);
     } else if ([@"defaultStart" isEqualToString:call.method]) {
-        if ([PushwooshPlugin isSystemVersionGreaterOrEqualTo:@"16.1"]) {
-            NSString *activityId = [call.arguments objectForKey:@"activityId"];
-            NSDictionary<NSString *, id> *attributes = [call.arguments objectForKey:@"attributes"];
-            NSDictionary<NSString *, id> *content = [call.arguments objectForKey:@"content"];
+        NSString *activityId = [call.arguments objectForKey:@"activityId"];
+        NSDictionary<NSString *, id> *attributes = [call.arguments objectForKey:@"attributes"];
+        NSDictionary<NSString *, id> *content = [call.arguments objectForKey:@"content"];
 
-            [PushwooshLiveActivitiesImplementationSetup defaultStart:activityId attributes:attributes content:content];
-        }
+        [PushwooshLiveActivitiesImplementationSetup defaultStart:activityId attributes:attributes content:content completion:^(NSError * _Nullable error) {
+            result(error.flutterError);
+        }];
     } else if ([@"startServerCommunication" isEqualToString:call.method]) {
         [[Pushwoosh sharedInstance] startServerCommunication];
     } else if ([@"stopServerCommunication" isEqualToString:call.method]) {

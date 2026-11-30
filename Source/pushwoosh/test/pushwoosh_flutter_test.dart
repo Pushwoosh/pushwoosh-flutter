@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pushwoosh_flutter/pushwoosh_flutter.dart';
@@ -96,6 +98,37 @@ void main() {
       await expectLater(
           Pushwoosh.getInstance
               .setAppCode('AAAAA-BBBBB', baseUrl: 'https://api.example.com/'),
+          throwsA(isA<PlatformException>()));
+    });
+  });
+
+  group('stopLiveActivity', () {
+    test('completes after the native call replies', () async {
+      final Completer<void> nativeReply = Completer<void>();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (MethodCall call) async {
+        await nativeReply.future;
+        return null;
+      });
+
+      bool completed = false;
+      final Future<void> stop =
+          Pushwoosh.getInstance.stopLiveActivity().then((_) => completed = true);
+      await pumpEventQueue();
+      expect(completed, isFalse);
+
+      nativeReply.complete();
+      await stop;
+      expect(completed, isTrue);
+    });
+
+    test('forwards a native failure to the caller', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (MethodCall call) async {
+        throw PlatformException(code: 'stopLiveActivity', message: 'native refused');
+      });
+
+      await expectLater(Pushwoosh.getInstance.stopLiveActivity(),
           throwsA(isA<PlatformException>()));
     });
   });

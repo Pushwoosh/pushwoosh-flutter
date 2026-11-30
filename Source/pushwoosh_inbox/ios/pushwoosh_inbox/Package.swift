@@ -14,9 +14,7 @@ let package = Package(
     dependencies: [
         // A range, not exact: pushwoosh_flutter pins the native SDK, and an exact pin here would fail to resolve
         // whenever the app has pushwoosh_flutter and pushwoosh_inbox from different releases.
-        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", from: "7.3.0"),
-        // Legacy inbox UI: 7.0.42 is its last release, the native SDK dropped it in 7.0.43.
-        .package(url: "https://github.com/Pushwoosh/PushwooshInboxUI-XCFramework.git", exact: "7.0.42")
+        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", from: "7.3.2"),
     ],
     targets: [
         .target(
@@ -25,10 +23,7 @@ let package = Package(
                 .product(name: "PushwooshFramework", package: "Pushwoosh-XCFramework"),
                 .product(name: "PushwooshCore", package: "Pushwoosh-XCFramework"),
                 .product(name: "PushwooshBridge", package: "Pushwoosh-XCFramework"),
-                .product(name: "PushwooshInboxUI", package: "PushwooshInboxUI-XCFramework")
-            ],
-            cSettings: [
-                .headerSearchPath("include/pushwoosh_inbox")
+                .product(name: "PushwooshInboxKit", package: "Pushwoosh-XCFramework")
             ]
         )
     ]

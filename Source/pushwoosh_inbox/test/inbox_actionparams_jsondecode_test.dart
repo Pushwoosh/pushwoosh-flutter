@@ -33,11 +33,11 @@ String androidMessageJson(String rawActionParams, {String? customData}) {
   return jsonEncode(m);
 }
 
-/// Mirrors ios PushwooshInboxPlugin.toJson(): actionParams goes in as a
-/// DICTIONARY ([self dictionaryOrEmpty:message.actionParams]).
+/// Mirrors ios PushwooshInboxPlugin.jsonString(): actionParams goes in as a
+/// DICTIONARY (message.actionParams ?? [:]).
 String iosMessageJson(Map<String, dynamic> actionParams) {
   return jsonEncode({
-    'type': 1,
+    'messageType': 1,
     'imageUrl': '',
     'code': 'CODE-1',
     'title': 'title',

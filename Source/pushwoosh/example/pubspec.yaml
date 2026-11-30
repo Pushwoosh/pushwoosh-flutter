@@ -13,6 +13,7 @@ dependencies:
   pushwoosh_flutter: any
   pushwoosh_geozones: any
   pushwoosh_inbox: any
+  pushwoosh_inapp: any
 
 dependency_overrides:
   pushwoosh_flutter:
@@ -23,6 +24,9 @@ dependency_overrides:
 
   pushwoosh_inbox:
     path: ../../pushwoosh_inbox
+
+  pushwoosh_inapp:
+    path: ../../pushwoosh_inapp
 
 dev_dependencies:
   flutter_test:
