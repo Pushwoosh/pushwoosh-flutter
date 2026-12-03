@@ -49,7 +49,7 @@ Add the plugin to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  pushwoosh_flutter: '^2.3.27'
+  pushwoosh_flutter: '^2.3.28'
 ```
 
 ### Optional plugins

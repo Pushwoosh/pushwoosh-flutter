@@ -14,9 +14,9 @@ let package = Package(
     dependencies: [
         // A range, not exact: pushwoosh_flutter pins the native SDK, and an exact pin here would fail to resolve
         // whenever the app has pushwoosh_flutter and pushwoosh_geozones from different releases.
-        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", from: "7.3.2"),
+        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", from: "7.3.3"),
         // Released together with the native SDK: keep it at the same version as the pin in pushwoosh_flutter.
-        .package(url: "https://github.com/Pushwoosh/PushwooshGeozones-XCFramework.git", exact: "7.3.2")
+        .package(url: "https://github.com/Pushwoosh/PushwooshGeozones-XCFramework.git", exact: "7.3.3")
     ],
     targets: [
         .target(

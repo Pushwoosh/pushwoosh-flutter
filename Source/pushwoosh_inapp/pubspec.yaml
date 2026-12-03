@@ -1,12 +1,16 @@
 name: pushwoosh_inapp
-description: This plugin adds the Pushwoosh In-App module to the iOS app, so native in-app messages are shown.
-version: 2.3.27
+description: Pushwoosh inline banners in the app's own screens on iOS and Android; on iOS it also adds the In-App module, so native in-app messages are shown.
+version: 2.3.28
 homepage: https://www.pushwoosh.com/
 
 dependencies:
   flutter:
     sdk: flutter
-  pushwoosh_flutter: ^2.3.27
+  pushwoosh_flutter: ^2.3.28
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
 
 environment:
   sdk: '>=2.12.0 <4.0.0'
@@ -16,5 +20,8 @@ environment:
 flutter:
   plugin:
     platforms:
+      android:
+        package: com.pushwoosh.pushwooshinapp
+        pluginClass: PushwooshInAppPlugin
       ios:
         pluginClass: PushwooshInAppPlugin

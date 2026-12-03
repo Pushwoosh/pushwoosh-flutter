@@ -8,6 +8,7 @@ import 'deep_link_screen.dart';
 import 'live_activities.dart';
 import 'in_app_presets.dart' as in_app_presets;
 import 'inbox_demo.dart';
+import 'inline_demo.dart';
 import 'dart:async';
 
 /**
@@ -792,6 +793,10 @@ class _MyHomePageState extends State<MyHomePage>
                     buildButtonRow('INBOX SETTINGS (iOS)', () {
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (_) => const InboxDemoScreen()));
+                    }),
+                    buildButtonRow('INLINE BANNERS', () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => const InlineDemoScreen()));
                     }),
                   ],
                 ),

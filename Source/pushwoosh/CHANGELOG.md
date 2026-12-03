@@ -1,3 +1,16 @@
+## 2.3.28
+
+### New Features
+- `pushwoosh_inapp`: inline banners on iOS and Android. `PushwooshInlineSlot` shows a banner set in the Control Panel inside the app's own screen, and `PushwooshInline` gives the banner data to apps that draw it themselves
+
+### Native SDKs
+- Android SDK: 6.17.5 (was 6.17.4)
+- iOS SDK: 7.3.3 (was 7.3.2)
+- https://github.com/Pushwoosh/pushwoosh-android-sdk/releases
+- https://github.com/Pushwoosh/pushwoosh-ios-sdk/releases
+
+---
+
 ## 2.3.27
 
 ### Breaking Changes

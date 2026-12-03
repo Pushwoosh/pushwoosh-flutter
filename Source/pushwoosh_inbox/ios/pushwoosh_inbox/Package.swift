@@ -14,7 +14,7 @@ let package = Package(
     dependencies: [
         // A range, not exact: pushwoosh_flutter pins the native SDK, and an exact pin here would fail to resolve
         // whenever the app has pushwoosh_flutter and pushwoosh_inbox from different releases.
-        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", from: "7.3.2"),
+        .package(url: "https://github.com/Pushwoosh/Pushwoosh-XCFramework.git", from: "7.3.3"),
     ],
     targets: [
         .target(

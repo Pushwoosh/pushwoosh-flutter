@@ -3,7 +3,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'pushwoosh_inapp'
-  s.version          = '2.3.27'
+  s.version          = '2.3.28'
   s.summary          = 'Pushwoosh In-App Flutter plugin'
   s.homepage         = 'https://pushwoosh.com'
   s.license          = { :file => '../LICENSE' }

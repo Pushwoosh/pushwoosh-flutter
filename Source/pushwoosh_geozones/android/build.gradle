@@ -35,7 +35,7 @@ android {
 }
 
 ext {
-    pushwoosh = "6.17.4"
+    pushwoosh = "6.17.5"
 }
 
 dependencies {

@@ -31,6 +31,9 @@ target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
+  # CocoaPods trunk is read-only and stops at PushwooshXCFramework 7.3.1: the pin of pushwoosh_flutter.podspec comes from its git tag.
+  native_ios = File.read(File.join(File.dirname(File.realpath(__FILE__)), '..', '..', 'ios', 'pushwoosh_flutter.podspec'))[/'PushwooshXCFramework', *'([^']+)'/, 1]
+  pod 'PushwooshXCFramework', :git => 'https://github.com/Pushwoosh/pushwoosh-ios-sdk.git', :tag => native_ios
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   target 'RunnerTests' do
     inherit! :search_paths
